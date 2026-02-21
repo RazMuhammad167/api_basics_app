@@ -1,4 +1,4 @@
-🚀 Flutter API Master App (Week 6)
+🚀 Flutter API Master App (Neuro App Flutter Internship Week 6)
 A comprehensive Flutter project demonstrating advanced REST API consumption, standalone CRUD operations, and scalable state management using the Provider pattern.
 
 📋 Table of Contents
