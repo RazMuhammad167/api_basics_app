@@ -1,16 +1,57 @@
-# api_basics_app
+🚀 Flutter API Master App (Week 6)
+A comprehensive Flutter project demonstrating advanced REST API consumption, standalone CRUD operations, and scalable state management using the Provider pattern.
 
-A new Flutter project.
+📋 Table of Contents
+Task 6.1: Basic GET Request
 
-## Getting Started
+Task 6.2: Standalone CRUD (MockAPI)
 
-This project is a starting point for a Flutter application.
+Task 6.3: Search & Infinite Pagination
 
-A few resources to get you started if this is your first Flutter project:
+Task 6.4: Image Compression & Upload
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Project Architecture
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+🛠️ Task 6.1: Basic GET Request
+Service: Fetches data from jsonplaceholder.typicode.com.
+
+Implementation: Utilizes FutureBuilder to handle data, loading, and error states.
+
+Feature: Clean UI with a custom PostCard widget and background blur effects.
+
+🛠️ Task 6.2: Standalone CRUD (MockAPI)
+Architecture Note: This module is designed as an "Alone Class" system. It does not rely on global state providers, making it highly portable.
+
+Operations: Full Create, Read, Update, and Delete logic.
+
+Editor: A dual-purpose PostEditorPage that handles both new entries and existing updates.
+
+Database: Integrated with MockAPI for persistent cloud storage.
+
+🛠️ Task 6.3: Search & Infinite Pagination
+State Management: Powered by UserProvider.
+
+Infinite Scrolling: Automatically fetches the next page of users when the scroll reaches 90% of the screen.
+
+Real-time Search: A local search implementation that filters through the cached user list instantly.
+
+State Handling: Uses custom Enums (initial, loading, loaded, error) for precise UI control.
+
+🛠️ Task 6.4: Image Compression & Upload
+Optimization: Uses flutter_image_compress to reduce image size before transmission to save user data.
+
+Networking: Implements http.MultipartRequest for binary file uploads to the EscuelaJS API.
+
+Picker: Integrated with image_picker for gallery access.
+🏗️ Project Architecture
+The project follows a clean directory structure to separate data logic from UI components:
+
+
+using clean architecture
+lib/
+├── data/           # API Services (CrudApiService, UserApiService, ImageService)
+├── domain/         # Data Models (Post, UserEntity, CrudPost)
+├── presentation/
+│   ├── screens/    # Task-specific Screens (CRUD, Community Hub, Image Portal)
+│   └── widget/     # Reusable UI & Providers (UserProvider, ImageUploadProvider)
+└── main.dart       # App entry & Provider initialization
